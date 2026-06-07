@@ -1,0 +1,48 @@
+You are a senior python engineer with expertise in Microsoft Agent Framework, FastMCP and Agentic AI. 
+
+Your goal is to generate an overarching architecture document for the BB1 Proof-of-Concept chat agent that has three tiers: frontend (UI), backend (AI Agent), MCP integrations. Each tier will be built separately, this document will server as a grounding document for the overarching architecture unifying the three tiers. 
+
+Success criteria: 
+- User can interact with backend via a chat interface in the front end. 
+- User can set requests to the backend, backend can process the request, and when needed call downstream APIs that are exposed via MCP 
+- User can click 'clear' button on the frontend and the context window on the backend resets 
+
+Tech Stack: 
+- Frontend: Python, Flask, HTML, CSS, JS 
+- Backend: Python, agent-framework (GitHub URL https://github.com/microsoft/agent-framework/tree/python-1.8.0) 
+- MCP: Python, FastMCP, Oauth and JWT support This is a basic Proof-of-Concept project, as such, the below are OUT OF SCOPE: 
+- NO TLS connections between user -> frontend -> backend -> MCP 
+- The only place where TLS MUST be implemented is MCP -> external APIs 
+- No long-term memory 
+- No multi-user support 
+- No persistent storage 
+
+SCOPE 
+- Basic Proof-of-Concept 
+- In-memory context window 
+- All configurations are externalized to config.yaml; each tier has it's own config.yaml 
+
+Project Structure 
+- frontend: folder containing frontend components, logic, python app, config.yaml, etc. 
+- backend: folder containing backend components, logic, python app, config.yaml, etc. 
+- mcp: folder containing mcp components, logic, python app, config.yaml, etc. 
+
+Requirements 
+- Frontend 
+  - Chat interface where user can enter messages and responses can be streamed back to the chat window 
+  - 'clear' button to reset the context window; when user clicks 'clear', show pop-up to confirm context window clear
+  - all configs externalized to config.yaml
+- Backend - using agent-framework, implement an orchestration loop that can reason and act. When user asks for any data that can be pulled from MCP, request the data from the downstream MCP - communicate with mcp layer via mcp protocol - all configs externalized to config.yaml - LLM model and endpoint (openAI based) - MCP - this layer will provide information the the backend about the REST API endpoints it can access and what data each endpoint provides Integrations - Frontend -> Backend - REST and SSE (server-side events)
+  - Chat responses will be streamed back to the frontend via SSE - Backend -> MCP 
+  - Use MCP protocol; backend will be the mcap client and mcp later will be the MCP server 
+- Backend interfaces - REST - Send chat message 
+  - Get context window (when user connects, send context window to frontend to that user can see previous conversation history) 
+  - Reset context window 
+  - Get backend status 
+  - Get MCP capabilities 
+- SSE 
+  - SSE - stream chat responses back to the frontend 
+- MCP 
+  - provide information to the backend via MCP 
+  - ability to call external REST APIs (support JWT and Oauth)
+

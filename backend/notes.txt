@@ -1,0 +1,32 @@
+
+Review docs/bb1-poc-architecture.md then generate an architecture document for the backend. Ensure to include appropriate references to docs/bb1-poc-architecture.md.
+agent-framework is already installed into backend/.venv/Lib/site-packages/agent_framework; use this installed framework to ground the backend architecture document.
+Store resulting architecture document into backend/docs/back_architecture.md
+
+
+Review backend/docs/back_architecture.md then generate a clear, phased implementation plan with deliverables for each phase.
+Ensure to include appropriate references to backend/docs/back_architecture.md.
+agent-framework is already installed into backend/.venv/Lib/site-packages/agent_framework; use this installed framework to ground the backend architecture document.
+Python is already installed into backend/.venv folder.
+For LLM model, you can use the local model using example curl below. Add appropriate configs into config.yaml for this endpoint and LLM. Provide ability to change endpoint and LLM via config.yaml.
+Save resulting plan into backend/docs/back_plan.md
+
+ curl http://192.168.1.80:8081/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "qwen3.5-27b-claude-4.6-opus-reasoning-distilled-i1",
+    "messages": [
+      {"role": "system", "content": "You are a helpful assistant."},
+      {"role": "user", "content": "Hello!"}
+    ],
+    "temperature": 0.7
+  }'
+
+
+Review backend/docs/back_plan.md then implement phase 5. Mark completed phase and steps with [DONE].
+Python is already installed into backend/.venv folder.
+
+Review backend/docs/back_plan.md then implement phase 6. Mark completed phase and steps with [DONE].
+Ensure requirenment.txt is created for the backend.
+Python is already installed into backend/.venv folder.
+

@@ -1,0 +1,27 @@
+Review docs/bb1-poc-architecture.md then generate an architecture document for the frontend. Ensure to include appropriate references to docs/bb1-poc-architecture.md.
+Ensure that the frontend is clean, modern, and intuative. 
+The backend is up and running on here http://127.0.0.1:8010
+Python is already installed into frontend/.venv folder.
+Store resulting architecture document into frontend/docs/front_architecture.md
+
+
+Review frontend/docs/front_architecture.md then generate a clear, phased implementation plan with deliverables for each phase.
+Ensure to include appropriate references to frontend/docs/front_architecture.md. Make sure to include readme.md and requirenments.txt
+Ensure that the frontend is clean, modern, and intuative. 
+The backend is up and running on here http://127.0.0.1:8010
+Python is already installed into frontend/.venv folder.
+Save resulting plan into frontend/docs/front_plan.md
+
+
+Review frontend/docs/front_plan.md then implement phase 6. Mark completed phase and steps with [DONE].
+Python is already installed into frontend/.venv folder.
+
+
+The current fronend UI has many bubbly buttons and large text.
+Review the fronend UI in frontend/static folder and generate a UI refactor plan to make the UI more aligned for developers and technology leaders.
+Generate a phased, clear UI refactor plan. Save plan into frontend/docs/ui.md
+
+
+Review frontend/docs/ui.md then implement phase 5. Mark completed phase and steps with [DONE].
+Python is already installed into frontend/.venv folder.
+

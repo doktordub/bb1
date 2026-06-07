@@ -1,0 +1,9 @@
+agent_framework==1.8.0
+agent_framework_openai==1.8.0
+fastapi
+httpx
+openai
+pydantic
+PyYAML
+sse-starlette
+uvicorn

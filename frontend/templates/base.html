@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{{ title }}{% endblock %}</title>
+    <meta name="description" content="{{ subtitle }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css') }}">
+    <script id="runtime-config" type="application/json">{{ runtime_config | tojson }}</script>
+    {% block head %}{% endblock %}
+  </head>
+  <body class="app-body">
+    <a class="skip-link" href="#main-content">Skip to chat workspace</a>
+    <div class="app-shell">
+      {% block body %}{% endblock %}
+    </div>
+    <div class="toast-region" data-toast-region aria-live="polite" aria-atomic="true"></div>
+    <div class="sr-only" data-live-region aria-live="polite" aria-atomic="true"></div>
+    {% block overlays %}{% endblock %}
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

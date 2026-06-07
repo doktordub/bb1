@@ -1,0 +1,20 @@
+server:
+  host: 127.0.0.1
+  port: 8011
+  debug: false
+
+ui:
+  title: BB1 Chat
+  subtitle: Single-user agent console
+
+backend:
+  base_url: http://127.0.0.1:8010
+  request_timeout_seconds: 15
+
+stream:
+  connect_timeout_seconds: 10
+  show_tool_activity: true
+
+ux:
+  enable_capability_panel: true
+  max_composer_rows: 6

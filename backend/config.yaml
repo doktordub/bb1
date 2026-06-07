@@ -1,0 +1,41 @@
+server:
+  host: 127.0.0.1
+  port: 8010
+
+llm:
+  provider: openai_chat_completion
+  base_url: http://192.168.1.80:8081/v1
+  model: qwen3.5-27b-claude-4.6-opus-reasoning-distilled-i1
+  api_key_env: BB1_LLM_API_KEY
+  api_key_fallback: local-dev-placeholder
+  temperature: 0.7
+  request_timeout_seconds: 30
+  max_context_window_tokens: 128000
+  max_output_tokens: 4000
+  tool_eviction_threshold: 0.5
+  truncation_threshold: 0.8
+  keep_last_tool_call_groups: 4
+  instruction_role: system
+  streaming: true
+
+agent:
+  name: bb1-backend-agent
+  instruction_file: backend/docs/agent_system_prompt.md
+
+context:
+  max_visible_messages: 100
+  reject_overlapping_requests: true
+
+stream:
+  heartbeat_seconds: 15
+
+mcp:
+  url: http://127.0.0.1:9000/mcp
+  request_timeout_seconds: 30
+  tool_name_prefix: bb1
+  allowed_tools: []
+  approval_mode: never_require
+
+observability:
+  log_level: info
+  enable_otel: false

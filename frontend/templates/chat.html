@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block body %}
+  <header class="topbar card-surface">
+    <div class="brand-lockup">
+      <div class="brand-copy">
+        <p class="eyebrow">BB1 Operator Console</p>
+        <h1>{{ title }}</h1>
+        <p class="brand-subtitle">{{ subtitle }}</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <div class="topbar-status">
+        <div class="status-pill status-pill--ready" data-status-pill>
+          <span class="status-pill__label">Health</span>
+          <div class="status-pill__body">
+            <strong data-status-title>Sync pending</strong>
+            <span data-status-detail>Loading backend state.</span>
+          </div>
+        </div>
+      </div>
+      <div class="topbar-controls">
+        <button class="action-button action-button--muted drawer-toggle" type="button" data-open-diagnostics aria-haspopup="dialog" aria-controls="diagnostics-drawer" aria-expanded="false">
+          <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+            <use href="{{ url_for('static', filename='svg/icons.svg') }}#icon-capability"></use>
+          </svg>
+          <span>Diagnostics</span>
+        </button>
+        <button class="action-button" type="button" data-open-reset-modal aria-haspopup="dialog" aria-controls="reset-modal" aria-expanded="false" disabled aria-disabled="true" title="Startup sync is still loading.">
+          <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+            <use href="{{ url_for('static', filename='svg/icons.svg') }}#icon-reset"></use>
+          </svg>
+          <span>Reset session</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="workspace" aria-label="BB1 chat workspace">
+    <section class="chat-lane">
+      <div class="lane-intro">
+        <div class="lane-header card-surface">
+          <div class="lane-header__body">
+            <div>
+              <p class="section-kicker">Conversation</p>
+              <h2>Conversation log</h2>
+            </div>
+            <p class="section-note" data-status-banner>Committed history renders here. Live output stays separate until the backend commits the turn.</p>
+          </div>
+        </div>
+        <div class="banner-region" data-banner-region aria-live="polite"></div>
+      </div>
+
+      <div class="timeline card-surface" data-chat-timeline aria-live="polite">
+        <article class="message message--system message--empty" aria-label="Conversation placeholder">
+          <div class="message__meta">
+            <span class="message__role">System</span>
+            <span class="message__time">Empty</span>
+          </div>
+          <div class="message__body">
+            <p>No committed messages. Send a message to start a turn.</p>
+          </div>
+        </article>
+      </div>
+
+      <form class="composer card-surface" data-composer novalidate>
+        <label class="composer__label" for="composer-input">Message</label>
+        <textarea id="composer-input" name="message" rows="2" maxlength="4000" placeholder="Ask for analysis, guidance, or the next step." data-composer-input aria-keyshortcuts="Control+Enter Meta+Enter"></textarea>
+        <div class="composer__footer">
+          <p class="composer__hint" data-composer-hint>Sending unlocks after startup sync completes.</p>
+          <button class="send-button" type="submit" data-send-button disabled aria-disabled="true" title="Enter a message to start a request-scoped turn.">
+            <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+              <use href="{{ url_for('static', filename='svg/icons.svg') }}#icon-send"></use>
+            </svg>
+            <span>Send</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <aside id="diagnostics-drawer" class="side-rail" data-diagnostics-drawer aria-label="Diagnostics and operator context" data-drawer-open="false">
+      <div class="drawer-header">
+        <div>
+          <p class="section-kicker">Diagnostics</p>
+          <h2>Session state</h2>
+        </div>
+        <button class="action-button action-button--muted drawer-close" type="button" data-close-diagnostics>
+          <span>Close panel</span>
+        </button>
+      </div>
+
+      <section class="rail-card card-surface" data-capability-panel>
+        <div class="rail-card__header">
+          <div>
+            <p class="section-kicker">Capabilities</p>
+            <h2>Capability cache</h2>
+          </div>
+          <span class="rail-chip" data-capability-chip>Loading</span>
+        </div>
+        <ul class="capability-list" data-capability-list>
+          <li>
+            <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+              <use href="{{ url_for('static', filename='svg/icons.svg') }}#icon-capability"></use>
+            </svg>
+            <div>
+              <strong>Capability cache pending</strong>
+              <p>Waiting for the latest capability snapshot.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rail-card card-surface" data-request-state>
+        <div class="rail-card__header">
+          <div>
+            <p class="section-kicker">Runtime</p>
+            <h2>Current state</h2>
+          </div>
+          <span class="rail-chip rail-chip--soft" data-bootstrap-chip>Syncing</span>
+        </div>
+        <dl class="meta-list">
+          <div>
+            <dt>Backend</dt>
+            <dd data-meta-backend>{{ runtime_config.backend.base_url }}</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd data-meta-status>Waiting for /status</dd>
+          </div>
+          <div>
+            <dt>Active request</dt>
+            <dd data-meta-request>Startup sync in progress</dd>
+          </div>
+          <div>
+            <dt>Stream</dt>
+            <dd data-meta-stream>Idle until the first accepted turn</dd>
+          </div>
+          <div>
+            <dt>Messages</dt>
+            <dd data-meta-messages>Waiting for /context</dd>
+          </div>
+          <div>
+            <dt>Capabilities</dt>
+            <dd data-meta-capabilities>Waiting for /mcp/capabilities</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="rail-card rail-card--notes card-surface">
+        <div class="rail-card__header">
+          <div>
+            <p class="section-kicker">Notes</p>
+            <h2>Interaction rules</h2>
+          </div>
+        </div>
+        <ul class="note-list">
+          <li>Committed conversation history remains backend-owned.</li>
+          <li>Only one live turn runs at a time.</li>
+          <li>Capability details can lag behind chat readiness.</li>
+        </ul>
+      </section>
+    </aside>
+
+    <button class="drawer-backdrop" type="button" data-diagnostics-backdrop hidden aria-hidden="true">
+      <span class="sr-only">Close diagnostics</span>
+    </button>
+  </main>
+{% endblock %}
+
+{% block overlays %}
+  <section id="reset-modal" class="modal-shell" data-reset-modal role="dialog" aria-modal="true" aria-labelledby="reset-modal-title" aria-describedby="reset-modal-copy" tabindex="-1" hidden>
+    <div class="modal-card card-surface">
+      <p class="section-kicker">Reset</p>
+      <h2 id="reset-modal-title" data-reset-modal-title>Clear conversation?</h2>
+      <p id="reset-modal-copy" data-reset-modal-copy>This removes committed conversation history for this browser session after backend confirmation.</p>
+      <p class="modal-status" data-reset-modal-status data-tone="neutral">Reset only succeeds after backend confirmation.</p>
+      <div class="modal-actions">
+        <button class="action-button action-button--muted" type="button" data-close-reset-modal>Cancel</button>
+        <button class="action-button" type="button" data-confirm-reset>Clear</button>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+  <script type="module" src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% endblock %}
