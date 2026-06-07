@@ -1,0 +1,28 @@
+Review docs/bb1-poc-architecture.md then generate an architecture document for the mcp layer. 
+Ensure to include appropriate references to docs/bb1-poc-architecture.md.
+The MCP layyer must externalize configurations into config.yaml
+The MCP layer must support outgoing API and REST connections with JWT, OAuth, OAuth2
+- allow user to configure MCP to external API integrations via config.yaml
+- allow user to specify endpoints, and auth methods via config.yaml
+The MCP layer must implement the 'ddgs' Python library for basic web search.
+The backend is up and running on here http://127.0.0.1:8010
+Python is already installed into mcp/.venv folder.
+Store resulting architecture document into mcp/docs/mcp_architecture.md
+
+
+Review mcp/docs/mcp_architecture.md then generate a clear, phased implementation plan with deliverables for each phase.
+Ensure to include appropriate references to mcp/docs/mcp_architecture.md. Make sure to include readme.md and requirenments.txt
+The MCP layyer must externalize configurations into config.yaml
+The MCP layer must support outgoing API and REST connections with JWT, OAuth, OAuth2
+- allow user to configure MCP to external API integrations via config.yaml
+- allow user to specify endpoints, and auth methods via config.yaml
+The MCP layer must implement the 'ddgs' Python library for basic web search.
+The backend is up and running on here http://127.0.0.1:8010
+Python is already installed into mcp/.venv folder.
+Save resulting plan into mcp/docs/mcp_plan.md
+
+
+Review mcp/docs/mcp_plan.md then implement phase 6. Mark completed phase and steps with [DONE].
+Python is already installed into mcp/.venv folder.
+
+

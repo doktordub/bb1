@@ -1,0 +1,153 @@
+# BB1 MCP runtime configuration.
+# Keep secrets out of this file. Reference them through *_env fields and set the
+# corresponding environment variables before starting the server.
+#
+# Useful runtime overrides:
+# - BB1_MCP_CONFIG=E:/KODE/bb1/mcp/config.local.yaml
+# - BB1_MCP__SERVER__PORT=9100
+# - BB1_MCP__TOOLS__WEB_SEARCH__SAFE_SEARCH=strict
+
+server:
+  name: BB1 MCP
+  host: 127.0.0.1
+  port: 9000
+  path: /mcp
+  log_level: info
+  strict_startup: true
+
+http:
+  default_timeout_seconds: 20
+  verify_tls: true
+  max_retries: 2
+
+tools:
+  web_search:
+    # Built-in search capability powered by the ddgs package.
+    enabled: true
+    tool_name: web_search
+    provider: duckduckgo
+    region: wt-wt
+    safe_search: moderate
+    max_results: 5
+    timeout_seconds: 10
+
+auth_profiles:
+  # OAuth2 client-credentials profile used by the sample CRM integration.
+  crm_oauth2:
+    type: oauth2
+    grant_type: client_credentials
+    token_url: https://login.example.com/oauth2/token
+    client_id_env: CRM_CLIENT_ID
+    client_secret_env: CRM_CLIENT_SECRET
+    scopes:
+      - customers.read
+      - tickets.write
+
+  # OAuth 1.0a profile for legacy partner APIs.
+  partner_oauth:
+    type: oauth
+    consumer_key_env: PARTNER_CONSUMER_KEY
+    consumer_secret_env: PARTNER_CONSUMER_SECRET
+    access_token_env: PARTNER_ACCESS_TOKEN
+    token_secret_env: PARTNER_TOKEN_SECRET
+    signature_method: HMAC-SHA1
+
+  # Pre-issued bearer JWT profile.
+  reporting_jwt:
+    type: jwt
+    mode: bearer
+    token_env: REPORTING_API_JWT
+    header_name: Authorization
+    scheme: Bearer
+
+  # Example JWT assertion profile.
+  # reporting_assertion:
+  #   type: jwt
+  #   mode: assertion
+  #   issuer: bb1-mcp
+  #   subject: bb1-mcp
+  #   audience: https://reports.example.com/oauth/token
+  #   algorithm: HS256
+  #   key_env: REPORTING_ASSERTION_KEY
+
+  # Example OAuth2 refresh-token profile.
+  # crm_refresh:
+  #   type: oauth2
+  #   grant_type: refresh_token
+  #   token_url: https://login.example.com/oauth2/token
+  #   client_id_env: CRM_CLIENT_ID
+  #   client_secret_env: CRM_CLIENT_SECRET
+  #   refresh_token_env: CRM_REFRESH_TOKEN
+
+integrations:
+  crm:
+    enabled: true
+    # Replace the example.com host with a real sandbox or production API before
+    # expecting successful downstream calls.
+    base_url: https://api.example.com/v1
+    timeout_seconds: 15
+    verify_tls: true
+    default_auth_profile: crm_oauth2
+    default_headers:
+      Accept: application/json
+    endpoints:
+      customer_lookup:
+        enabled: true
+        tool_name: get_customer_profile
+        description: Get a customer profile by customer id.
+        method: GET
+        path: /customers/{customer_id}
+        request:
+          path_params:
+            - customer_id
+          query_params:
+            - include_orders
+
+      create_ticket:
+        enabled: true
+        tool_name: create_support_ticket
+        description: Create a support ticket in the CRM system.
+        method: POST
+        path: /tickets
+        request:
+          json_body: true
+
+      # Example of opting out of the integration default auth profile.
+      # public_catalog:
+      #   enabled: true
+      #   tool_name: get_public_catalog
+      #   description: Fetch public catalog data without authentication.
+      #   method: GET
+      #   path: /catalog
+      #   auth_profile: none
+
+  reporting:
+    enabled: true
+    base_url: https://reports.example.com/api
+    timeout_seconds: 20
+    verify_tls: true
+    default_auth_profile: reporting_jwt
+    endpoints:
+      usage_summary:
+        enabled: true
+        tool_name: get_usage_summary
+        description: Fetch aggregated usage metrics.
+        method: GET
+        path: /usage/summary
+
+  partner:
+    enabled: true
+    base_url: https://partner.example.net
+    timeout_seconds: 20
+    verify_tls: true
+    default_auth_profile: partner_oauth
+    endpoints:
+      order_status:
+        enabled: true
+        tool_name: get_partner_order_status
+        description: Retrieve the latest partner order status.
+        method: GET
+        path: /orders/{order_id}
+        request:
+          path_params:
+            - order_id

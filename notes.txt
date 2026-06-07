@@ -1,0 +1,10 @@
+
+Review mcp/README.md, backend/README.md, and frontend/README.md
+Generate a startup python script at the workspace root folder to
+1. start the MCP layer
+2. start the backend 
+3. start the frontend
+Save startup python script into start.py
+Each layer has it's own python virtual environment: mcp/.venv, backend/.venv, frontend/.venv
+Ensure to test that all three layers start and are working.
+

@@ -1,0 +1,11 @@
+fastmcp
+httpx
+PyYAML
+pydantic
+ddgs
+PyJWT
+authlib
+uvicorn
+pytest
+pytest-asyncio
+respx
